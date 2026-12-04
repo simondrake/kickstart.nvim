@@ -62,3 +62,6 @@ vim.keymap.set('n', '`j', function()
 end)
 
 vim.keymap.set('x', '<leader>J', [[:s/\s*\\\s*\n\s*/ /g<CR>]], { desc = 'Join lines, removing backslash continuations' })
+
+vim.keymap.set('n', ',fl', '<Cmd>Flatten<CR>', { desc = 'Flatten buffer' })
+vim.keymap.set('x', ',fl', ':Flatten<CR>', { desc = 'Flatten selected lines' })

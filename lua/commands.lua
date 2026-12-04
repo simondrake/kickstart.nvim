@@ -60,3 +60,21 @@ vim.api.nvim_create_user_command('CopyFilepath', function(_)
     vim.fn.setreg('+', vim.fn.fnamemodify(abs, ':.'))
   end
 end, { nargs = 0, range = false, desc = 'Copy repo-relative file path to clipboard' })
+
+vim.api.nvim_create_user_command('Flatten', function(opts)
+  local lines = vim.api.nvim_buf_get_lines(0, opts.line1 - 1, opts.line2, false)
+  local parts = {}
+
+  for _, line in ipairs(lines) do
+    line = line:gsub('\\%s*$', '')
+    line = vim.trim(line)
+    if line ~= '' then
+      parts[#parts + 1] = line
+    end
+  end
+
+  vim.api.nvim_buf_set_lines(0, opts.line1 - 1, opts.line2, false, { table.concat(parts, ' ') })
+end, {
+  range = '%',
+  desc = 'Trim lines, remove trailing backslashes, and join',
+})
